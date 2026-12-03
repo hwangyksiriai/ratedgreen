@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RATED GREEN — 리뷰형 가이드라인</title>
+  <meta name="description" content="RATED GREEN × Creator Campaign — 리뷰형 콘텐츠 제작 가이드">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="레이티드그린 리뷰형 가이드라인">
+  <meta property="og:description" content="RATED GREEN × Creator Campaign — 리뷰형 콘텐츠 제작 가이드">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="theme-color" content="#3F6B4F">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brand: #3F6B4F;
+      --brand-deep: #2F5240;
+      --brand-line: #5E8A6C;
+      --brand-pale: #E6EFE8;
+      --brand-text: #3B6A4C;
+      --cream: #F7F9F6;
+      --warm-white: #EFF4F0;
+      --text-dark: #1F2A22;
+      --text-mid: #5A6A5F;
+      --text-light: #98A89C;
+      --border: #D8E3DA;
+      --tag-bg: #E7EFE9;
+      --on-brand: #FFFFFF;
+      --on-brand-accent: #CDE8D4;
+      --offline: #3F6B4F;
+      --online: #6B5A9E;
+      --online-pale: #EEEBF6;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background-color: var(--cream);
+      color: var(--text-dark);
+      line-height: 1.7;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+
+    /* BANNER */
+    .banner-wrap {
+      max-width: 640px;
+      margin: 0 auto;
+      position: relative;
+      background:
+        radial-gradient(circle at 18% 22%, rgba(205,232,212,0.55) 0, rgba(205,232,212,0) 42%),
+        radial-gradient(circle at 85% 30%, rgba(255,255,255,0.25) 0, rgba(255,255,255,0) 38%),
+        linear-gradient(160deg, #6E9A7B 0%, #3F6B4F 55%, #23402F 100%);
+      overflow: hidden;
+    }
+    .banner-mark {
+      position: absolute;
+      top: 22px; left: 24px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.32em;
+      color: rgba(255,255,255,0.85);
+    }
+    .banner-pouches {
+      position: absolute;
+      top: 18%; right: 7%;
+      display: flex; gap: 8px;
+      transform: rotate(-6deg);
+    }
+    .banner-pouch {
+      width: 44px; height: 64px;
+      border-radius: 6px 6px 10px 10px;
+      border-top: 5px solid rgba(255,255,255,0.55);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.18);
+    }
+    .banner-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      text-align: center;
+      padding: 0 24px 34px;
+      background: linear-gradient(to bottom, rgba(20,34,26,0) 40%, rgba(20,34,26,0.45) 100%);
+    }
+    .header-eyebrow {
+      font-size: 10px; letter-spacing: 0.35em; font-weight: 400;
+      color: rgba(255,255,255,0.8); text-transform: uppercase; margin-bottom: 10px;
+    }
+    .header-title {
+      font-size: 26px; font-weight: 700; color: #FFFFFF;
+      line-height: 1.3; letter-spacing: -0.01em; margin-bottom: 8px;
+    }
+    .header-sub {
+      font-size: 10px; font-weight: 300; color: rgba(255,255,255,0.75);
+      letter-spacing: 0.3em; text-transform: uppercase;
+    }
+    @media (max-width: 480px) {
+      .header-title { font-size: 18px; }
+      .banner-overlay { padding: 0 18px 24px; }
+      .banner-pouch { width: 30px; height: 44px; border-top-width: 4px; }
+      .banner-mark { top: 16px; left: 18px; font-size: 9.5px; }
+    }
+
+    /* PHOTOS */
+    .banner-wrap img { width: 100%; height: auto; display: block; }
+    .banner-wrap .banner-overlay { position: static; background: var(--brand); padding: 22px 24px 24px; }
+    .mask-img { width: 100%; aspect-ratio: 1 / 1; object-fit: contain; display: block; margin-bottom: 6px; }
+    .photo-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+    .photo-duo img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 12px; border: 1px solid var(--border); display: block; }
+    .store-figure { margin: 0 0 24px; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); background: #FFFFFF; }
+    .store-figure img { width: 100%; height: auto; display: block; }
+    .store-figure figcaption { padding: 12px 16px; font-size: 12.5px; color: var(--text-mid); line-height: 1.6; }
+    .store-figure figcaption strong { color: var(--text-dark); }
+
+    /* SECTION */
+    .section {
+      padding: 48px 28px;
+      border-bottom: 1px solid var(--border);
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    .section:last-child { border-bottom: none; }
+    .section-label {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 10px; letter-spacing: 0.2em; font-weight: 700;
+      color: var(--brand-text); text-transform: uppercase; margin-bottom: 20px;
+    }
+    .section-label::before {
+      content: ''; display: inline-block; width: 20px; height: 1px; background: var(--brand-text);
+    }
+    .section-title {
+      font-size: 20px; font-weight: 700; color: var(--text-dark);
+      margin-bottom: 20px; line-height: 1.4; letter-spacing: -0.01em;
+    }
+    .sub-head {
+      font-size: 12px; font-weight: 700; color: var(--text-mid);
+      margin: 24px 0 10px; letter-spacing: 0.03em;
+    }
+
+    /* ABOUT */
+    .about-lead {
+      font-size: 14px; font-weight: 500; color: var(--text-mid);
+      margin-bottom: 20px; padding-bottom: 20px;
+      border-bottom: 1px solid var(--border); line-height: 1.8;
+    }
+    .about-grid { display: grid; gap: 12px; }
+    .about-item {
+      background: var(--warm-white); border: 1px solid var(--border);
+      border-radius: 12px; padding: 18px 20px;
+    }
+    .about-item-title { font-size: 13px; font-weight: 700; color: var(--brand-text); margin-bottom: 6px; letter-spacing: 0.06em; }
+    .about-item-desc { font-size: 13px; color: var(--text-mid); line-height: 1.7; }
+    .about-item-desc strong { display: block; color: var(--text-dark); font-weight: 700; margin-bottom: 4px; }
+
+    /* INFO BOX */
+    .info-box {
+      background: var(--brand); color: var(--on-brand);
+      border: 1px solid var(--brand-line); border-radius: 14px;
+      padding: 24px; margin-bottom: 20px;
+    }
+    .info-box-title {
+      font-size: 11px; letter-spacing: 0.15em; color: rgba(255,255,255,0.62);
+      font-weight: 700; text-transform: uppercase; margin-bottom: 14px;
+    }
+    .info-row { display: flex; align-items: flex-start; gap: 12px; font-size: 13.5px; margin-bottom: 10px; }
+    .info-row:last-child { margin-bottom: 0; }
+    .info-key { min-width: 70px; color: rgba(255,255,255,0.58); font-size: 12px; flex-shrink: 0; padding-top: 1px; }
+    .info-val { color: var(--on-brand); font-weight: 500; line-height: 1.6; }
+    .info-val strong { color: var(--on-brand-accent); }
+    .info-val small { display: block; font-size: 11.5px; color: rgba(255,255,255,0.65); font-weight: 400; }
+
+    /* TYPE CARDS (OFFLINE / ONLINE) */
+    .type-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .type-card {
+      border-radius: 14px; padding: 18px 16px;
+      background: #FFFFFF; border: 1px solid var(--border);
+      display: flex; flex-direction: column;
+    }
+    .type-card.offline { border-top: 4px solid var(--offline); }
+    .type-card.online { border-top: 4px solid var(--online); }
+    .type-chip {
+      align-self: flex-start;
+      font-size: 9.5px; font-weight: 700; letter-spacing: 0.14em;
+      padding: 3px 9px; border-radius: 10px; margin-bottom: 10px; color: #FFFFFF;
+    }
+    .offline .type-chip { background: var(--offline); }
+    .online .type-chip { background: var(--online); }
+    .type-name { font-size: 16px; font-weight: 700; color: var(--text-dark); line-height: 1.35; }
+    .type-count { font-size: 12px; font-weight: 700; margin: 2px 0 10px; }
+    .offline .type-count { color: var(--offline); }
+    .online .type-count { color: var(--online); }
+    .type-desc { font-size: 12px; color: var(--text-mid); line-height: 1.6; margin-bottom: 12px; }
+    .type-points { list-style: none; margin-top: auto; padding-top: 10px; border-top: 1px dashed var(--border); }
+    .type-points li { font-size: 11.5px; color: var(--text-mid); line-height: 1.55; padding: 2px 0 2px 12px; position: relative; }
+    .type-points li::before { content: '·'; position: absolute; left: 2px; font-weight: 700; }
+    .offline .type-points li::before { color: var(--offline); }
+    .online .type-points li::before { color: var(--online); }
+
+    /* KEY MSG */
+    .key-msg-box {
+      background: var(--brand); border: 1px solid var(--brand-line);
+      border-radius: 14px; padding: 22px 24px; margin-bottom: 20px;
+    }
+    .key-msg-title {
+      font-size: 11px; letter-spacing: 0.15em; color: rgba(255,255,255,0.62);
+      font-weight: 700; text-transform: uppercase; margin-bottom: 16px;
+    }
+    .key-msg-item { padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.2); }
+    .key-msg-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .key-msg-badge {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.08em;
+      color: rgba(255,255,255,0.62); margin-bottom: 6px; text-transform: uppercase;
+    }
+    .key-msg-text { font-size: 13px; color: var(--on-brand); line-height: 1.7; }
+    .key-msg-text strong { color: var(--on-brand-accent); }
+
+    /* PRODUCT */
+    .prod-pick-note { font-size: 12px; color: var(--text-mid); line-height: 1.6; margin-bottom: 10px; }
+    .prod-pick-note strong { color: var(--brand-text); }
+    .product-box {
+      background: var(--warm-white); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 14px;
+    }
+    .mask-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .mask-item {
+      background: #FFFFFF; border: 1px solid var(--border);
+      border-radius: 10px; padding: 12px 6px 10px; text-align: center;
+    }
+    .mask-pouch {
+      width: 34px; height: 46px; margin: 0 auto 8px;
+      border-radius: 5px 5px 8px 8px; border-top: 4px solid rgba(255,255,255,0.7);
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06);
+    }
+    .mask-name { font-size: 12px; font-weight: 700; color: var(--text-dark); line-height: 1.3; }
+    .mask-type { font-size: 10px; font-weight: 600; color: var(--text-mid); line-height: 1.4; margin-top: 3px; }
+    .c-rosemary { background: #4E5A50; }
+    .c-avocado { background: #9DB86A; }
+    .c-tamanu { background: #6FA6A0; }
+    .c-hibiscus { background: #D98BA0; }
+    .product-link-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 11px 16px; background: var(--tag-bg); color: var(--brand-text);
+      font-size: 12px; font-weight: 700; border-radius: 20px; text-decoration: none;
+      align-self: flex-start; border: 1px solid var(--border); min-height: 44px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .prod-feature-list { display: grid; gap: 6px; }
+    .prod-feature {
+      display: flex; gap: 8px; font-size: 12.5px; color: var(--text-mid); line-height: 1.6;
+    }
+    .prod-feature::before { content: '✓'; color: var(--brand-text); font-weight: 700; flex-shrink: 0; }
+    .prod-feature strong { color: var(--text-dark); }
+
+    /* BRIEF */
+    .brief-box {
+      background: var(--warm-white); border: 1px solid var(--border);
+      border-radius: 14px; padding: 22px 24px; margin-bottom: 20px;
+    }
+    .brief-label {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.18em;
+      color: var(--text-light); text-transform: uppercase; margin-bottom: 14px;
+    }
+    .brief-line { font-size: 19px; font-weight: 700; color: var(--text-dark); line-height: 1.55; letter-spacing: -0.01em; }
+    .brief-line em { font-style: normal; color: var(--brand); }
+    .brief-protocol { font-size: 15px; font-weight: 700; color: var(--brand-text); letter-spacing: 0.04em; margin-top: 8px; }
+
+    /* MUST LIST */
+    .must-list { display: grid; gap: 10px; margin-bottom: 24px; }
+    .must-item {
+      display: flex; gap: 12px; align-items: flex-start;
+      background: var(--warm-white); border: 1px solid var(--border);
+      border-radius: 10px; padding: 14px 16px;
+      font-size: 13px; color: var(--text-mid); line-height: 1.6;
+    }
+    .must-icon { font-size: 15px; margin-top: 1px; flex-shrink: 0; }
+    .must-item strong { color: var(--text-dark); }
+    .must-item .warn { color: #B4532F; font-weight: 700; }
+
+    /* ACCORDION */
+    .concept-intro { margin-top: 10px; font-size: 13px; color: var(--text-mid); line-height: 1.7; }
+    .concept-list { margin-top: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .concept { background: white; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .concept[open] { border-color: var(--brand-line); }
+    .concept-summary {
+      list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px;
+      padding: 14px 16px; min-height: 44px; -webkit-tap-highlight-color: transparent;
+    }
+    .concept-summary::-webkit-details-marker { display: none; }
+    .concept-num {
+      flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%;
+      background: var(--tag-bg); color: var(--brand-text);
+      font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center;
+    }
+    .concept[open] .concept-num { background: var(--brand); color: var(--on-brand); }
+    .concept.online-c[open] { border-color: var(--online); }
+    .concept.online-c[open] .concept-num { background: var(--online); }
+    .concept-name { flex: 1; font-size: 13.5px; font-weight: 700; color: var(--text-dark); }
+    .concept-tag {
+      flex-shrink: 0; font-size: 9px; font-weight: 700; letter-spacing: 0.1em;
+      padding: 2px 7px; border-radius: 10px; color: #FFFFFF;
+    }
+    .concept-tag.off { background: var(--offline); }
+    .concept-tag.on { background: var(--online); }
+    .concept-chevron { font-size: 11px; color: var(--text-light); transition: transform 0.2s; flex-shrink: 0; }
+    .concept[open] .concept-chevron { transform: rotate(180deg); color: var(--brand-text); }
+    .concept-body { padding: 2px 16px 18px; border-top: 1px solid var(--border); }
+
+    .concept-steps {
+      margin: 14px 0 0; padding: 0; list-style: none;
+      display: flex; flex-direction: column; gap: 10px; counter-reset: step;
+    }
+    .concept-steps > li {
+      counter-increment: step; display: flex; gap: 10px;
+      font-size: 12.5px; color: var(--text-mid); line-height: 1.6;
+    }
+    .concept-steps > li::before {
+      content: counter(step); flex-shrink: 0; margin-top: 1px;
+      width: 18px; height: 18px; border-radius: 50%;
+      background: var(--warm-white); border: 1px solid var(--border); color: var(--brand-text);
+      font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center;
+    }
+    .concept-steps strong { color: var(--text-dark); }
+    .concept-quotes { margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--border); }
+    .concept-quotes-label {
+      font-size: 10.5px; font-weight: 700; letter-spacing: 0.05em;
+      color: var(--brand-text); text-transform: uppercase; margin-bottom: 8px;
+    }
+    .online-c .concept-quotes-label { color: var(--online); }
+    .quote-chip {
+      background: var(--tag-bg); border-radius: 8px; padding: 8px 12px;
+      font-size: 12.5px; color: var(--text-dark); margin-bottom: 6px; line-height: 1.5;
+    }
+    .online-c .quote-chip { background: var(--online-pale); }
+    .quote-chip:last-child { margin-bottom: 0; }
+
+    /* SUB CONCEPT (A/B) */
+    .pick-grid { display: grid; gap: 10px; margin-top: 14px; }
+    .pick-card { border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; background: var(--cream); }
+    .pick-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .pick-letter {
+      flex-shrink: 0; width: 22px; height: 22px; border-radius: 6px;
+      font-size: 11px; font-weight: 700; color: #FFFFFF;
+      display: flex; align-items: center; justify-content: center; background: var(--brand);
+    }
+    .online-c .pick-letter { background: var(--online); }
+    .pick-title { font-size: 13.5px; font-weight: 700; color: var(--text-dark); }
+    .pick-desc { font-size: 12.5px; color: var(--text-mid); line-height: 1.65; }
+    .pick-desc strong { color: var(--text-dark); }
+
+    /* MASK DETAIL */
+    .step-card {
+      border: 1px solid var(--border); border-radius: 12px; background: #FFFFFF;
+      padding: 16px 18px; margin-bottom: 12px;
+    }
+    .step-card:last-child { margin-bottom: 0; }
+    .step-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .step-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+    .step-prod-en { font-size: 11px; font-weight: 700; color: var(--brand-text); letter-spacing: 0.02em; }
+    .step-prod { font-size: 14px; font-weight: 700; color: var(--text-dark); line-height: 1.4; }
+    .step-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+    .step-col { background: var(--tag-bg); border-radius: 8px; padding: 9px 11px; }
+    .step-col-label { font-size: 10px; font-weight: 700; letter-spacing: 0.05em; color: var(--brand-text); margin-bottom: 2px; }
+    .step-col-val { font-size: 12.5px; color: var(--text-dark); font-weight: 500; line-height: 1.5; }
+    .step-lead { font-size: 12.5px; color: var(--text-mid); line-height: 1.65; }
+    .step-clinic {
+      margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border);
+      font-size: 12px; color: var(--text-mid); line-height: 1.6;
+    }
+    .step-clinic strong { color: var(--brand-text); }
+
+    /* EVENT */
+    .event-list { display: grid; gap: 8px; margin-top: 14px; }
+    .event-item {
+      display: flex; gap: 12px; align-items: flex-start;
+      border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; background: var(--cream);
+    }
+    .event-num {
+      flex-shrink: 0; font-size: 10px; font-weight: 700; letter-spacing: 0.06em;
+      color: var(--on-brand); background: var(--brand); border-radius: 8px; padding: 3px 8px; margin-top: 1px;
+    }
+    .event-title { font-size: 13px; font-weight: 700; color: var(--text-dark); line-height: 1.45; }
+    .event-desc { font-size: 12px; color: var(--text-mid); line-height: 1.55; margin-top: 2px; }
+
+    /* FOLDS */
+    .fold-group { display: flex; flex-direction: column; gap: 10px; }
+    .fold { background: #FFFFFF; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .fold[open] { border-color: var(--brand-line); }
+    .fold-summary {
+      list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px;
+      padding: 14px 16px; min-height: 44px; -webkit-tap-highlight-color: transparent;
+    }
+    .fold-summary::-webkit-details-marker { display: none; }
+    .fold-icon {
+      flex-shrink: 0; width: 22px; height: 22px; border-radius: 6px;
+      background: var(--tag-bg); color: var(--brand-text); font-size: 11px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .fold-title { flex: 1; font-size: 13.5px; font-weight: 700; color: var(--text-dark); }
+    .fold-badge {
+      flex-shrink: 0; background: var(--brand); color: var(--on-brand);
+      font-size: 9.5px; font-weight: 700; padding: 2px 7px; border-radius: 10px;
+    }
+    .fold-count { flex-shrink: 0; font-size: 11px; font-weight: 600; color: var(--text-light); }
+    .fold-chevron { font-size: 11px; color: var(--text-light); transition: transform 0.2s; flex-shrink: 0; }
+    .fold[open] .fold-chevron { transform: rotate(180deg); color: var(--brand-text); }
+    .fold-body { padding: 16px; border-top: 1px solid var(--border); background: var(--cream); }
+
+    .guard-grid { display: grid; gap: 12px; }
+    .guard-box { border-radius: 12px; padding: 18px 20px; }
+    .guard-box.must { background: var(--text-dark); }
+    .guard-box.avoid { background: var(--warm-white); border: 1px solid var(--border); }
+    .guard-title { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 12px; }
+    .guard-box.must .guard-title { color: #FFFFFF; }
+    .guard-box.avoid .guard-title { color: var(--text-dark); }
+    .guard-item { font-size: 12.5px; line-height: 1.7; padding: 4px 0 4px 18px; position: relative; }
+    .guard-box.must .guard-item { color: rgba(255,255,255,0.85); }
+    .guard-box.avoid .guard-item { color: var(--text-mid); }
+    .guard-item::before { content: '\25A1'; position: absolute; left: 0; opacity: 0.7; }
+
+    .rule-grid { display: grid; gap: 10px; }
+    .rule-card { border: 1px solid var(--border); border-radius: 12px; background: #FFFFFF; padding: 16px 18px; }
+    .rule-num { font-size: 10px; font-weight: 700; color: var(--text-light); letter-spacing: 0.1em; }
+    .rule-title { font-size: 13.5px; font-weight: 700; color: var(--text-dark); margin: 2px 0 4px; }
+    .rule-sub { font-size: 12px; font-weight: 700; color: var(--brand-text); margin-bottom: 8px; }
+    .rule-body { font-size: 12.5px; color: var(--text-mid); line-height: 1.65; }
+    .rule-body p { margin-bottom: 6px; }
+    .rule-body p:last-child { margin-bottom: 0; }
+
+    /* HASHTAG */
+    .hashtag-label { font-size: 12px; font-weight: 700; color: var(--text-mid); margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+    .hashtag-label .required { background: var(--brand); color: var(--on-brand); font-size: 10px; padding: 2px 7px; border-radius: 10px; }
+    .hashtag-wrap { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .hashtag {
+      font-size: 13px; padding: 10px 14px; border-radius: 20px; font-weight: 500;
+      cursor: pointer; user-select: none; transition: opacity 0.15s;
+      display: inline-flex; align-items: center; gap: 5px; min-height: 44px;
+      -webkit-tap-highlight-color: transparent;
+      background: var(--brand); color: var(--on-brand); border: 1px solid var(--brand-line);
+    }
+    .hashtag:active { opacity: 0.6; }
+    .hashtag::after { content: '⎘'; font-size: 11px; color: rgba(255,255,255,0.55); }
+    .hashtag.acct { background: #FFFFFF; color: var(--brand-text); border-color: var(--border); }
+    .hashtag.acct::after { color: var(--text-light); }
+
+    /* MISC */
+    .warning-box {
+      background: #FFFBF0; border: 1px solid #F0D080; border-radius: 12px;
+      padding: 16px 18px; font-size: 12.5px; color: #7A5A00; line-height: 1.7; margin-top: 16px;
+    }
+    .warning-box strong { color: #5A3D00; }
+    .ref-note { font-size: 11px; color: var(--text-light); margin-bottom: 4px; }
+    .ref-note strong { color: var(--text-mid); }
+    .divider { height: 1px; background: var(--border); margin: 24px 0; }
+    .nb { white-space: nowrap; }
+
+    /* FORM */
+    .form-group { margin-bottom: 18px; }
+    .line-pick { display: grid; gap: 10px; }
+    .line-opt {
+      display: flex; gap: 11px; align-items: flex-start;
+      border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px;
+      background: #FFFFFF; cursor: pointer; -webkit-tap-highlight-color: transparent;
+    }
+    .line-opt input[type="radio"] { margin-top: 2px; width: 18px; height: 18px; flex-shrink: 0; accent-color: var(--brand); }
+    .line-opt:has(input:checked) { border-color: var(--brand); background: var(--brand-pale); }
+    .line-opt-name { display: block; font-size: 13.5px; font-weight: 700; color: var(--text-dark); margin-bottom: 2px; }
+    .line-opt-items { display: block; font-size: 12.5px; color: var(--text-mid); line-height: 1.6; }
+    .form-label { display: block; font-size: 13px; font-weight: 700; color: var(--text-dark); margin-bottom: 8px; }
+    .form-label .req { color: #C0504D; margin-left: 2px; }
+    .form-label .opt { font-size: 11px; color: var(--text-light); font-weight: 500; margin-left: 4px; }
+    .form-input, .form-textarea, .form-select {
+      width: 100%; padding: 14px 16px; border: 1px solid var(--border); border-radius: 10px;
+      font-size: 14px; font-family: inherit; color: var(--text-dark); background: white;
+    }
+    .form-input:focus, .form-textarea:focus, .form-select:focus { outline: none; border-color: var(--brand-line); }
+    .form-input[readonly] { background: var(--warm-white); }
+    .form-textarea { resize: vertical; min-height: 90px; line-height: 1.6; }
+    .form-row-zip { display: flex; gap: 8px; }
+    .form-row-zip .form-input { flex: 1; min-width: 0; }
+    .zip-search-btn {
+      padding: 0 18px; background: var(--text-dark); color: white; border: none; border-radius: 10px;
+      font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+    .form-hint { font-size: 11.5px; color: var(--text-light); margin-top: 6px; line-height: 1.5; }
+    .is-hidden { display: none; }
+    .note-box {
+      border: 1px dashed var(--brand-line); border-radius: 12px;
+      padding: 16px 18px; margin-bottom: 16px; background: var(--cream);
+    }
+    .note-box-title { font-size: 13px; font-weight: 700; color: var(--text-dark); margin-bottom: 8px; }
+    .note-box ul { padding-left: 18px; font-size: 12.5px; color: var(--text-mid); line-height: 1.8; }
+    .agree-row {
+      display: flex; gap: 10px; align-items: flex-start; margin: 20px 0;
+      font-size: 12.5px; color: var(--text-mid); line-height: 1.7; cursor: pointer;
+    }
+    .agree-row input[type="checkbox"] { margin-top: 3px; width: 18px; height: 18px; flex-shrink: 0; accent-color: var(--brand); }
+    .agree-row strong { color: var(--brand); font-weight: 700; }
+    .submit-btn {
+      display: block; width: 100%; padding: 16px 20px; background: var(--text-dark); color: white;
+      border: none; border-radius: 14px; font-size: 14.5px; font-weight: 700; cursor: pointer;
+    }
+    .submit-btn:active { opacity: 0.85; }
+    .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* SETTLEMENT */
+    .settlement-lead { font-size: 13px; color: var(--text-mid); margin-bottom: 20px; line-height: 1.7; }
+    .settle-tag-label {
+      display: inline-block; font-size: 12px; font-weight: 700; color: var(--text-mid);
+      background: var(--tag-bg); padding: 4px 10px; border-radius: 8px; margin-bottom: 8px;
+    }
+    .settle-doc-text { font-size: 13px; color: var(--text-mid); margin: 0 0 20px; }
+    .settle-copy-box {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: var(--warm-white); border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px 16px; margin-bottom: 20px; font-size: 13.5px; color: var(--text-dark);
+    }
+    .settle-copy-box span { word-break: break-all; }
+    .settle-copy-btn {
+      flex-shrink: 0; background: var(--text-dark); color: white; font-size: 12px; font-weight: 700;
+      padding: 8px 14px; border-radius: 8px; border: none; cursor: pointer;
+    }
+
+    .copy-toast {
+      position: fixed; bottom: max(32px, env(safe-area-inset-bottom, 32px)); left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      background: rgba(31,42,34,0.94); color: white; font-size: 13px;
+      padding: 10px 20px; border-radius: 20px; opacity: 0; pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s; z-index: 9999; white-space: nowrap;
+    }
+    .copy-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .footer {
+      background: var(--brand); color: rgba(255,255,255,0.62); text-align: center;
+      padding: 36px 32px; padding-bottom: max(36px, env(safe-area-inset-bottom, 36px));
+      font-size: 11.5px; letter-spacing: 0.05em; line-height: 1.8;
+    }
+    .footer strong { color: var(--on-brand); }
+
+    .about-lead, .about-item-desc, .concept-intro, .key-msg-text, .quote-chip,
+    .must-item > div, .info-row, .ref-note, .warning-box, .pick-desc, .type-desc {
+      text-wrap: pretty;
+    }
+    .section-title, .header-title, .concept-name, .pick-title, .type-name { text-wrap: balance; }
+
+    @media (max-width: 480px) {
+      .section { padding: 36px 20px; }
+      .section-title { font-size: 18px; }
+      .about-lead { font-size: 13px; }
+      .info-box { padding: 20px; }
+      .info-row { font-size: 13px; }
+      .info-key { min-width: 62px; font-size: 11px; }
+      .key-msg-box { padding: 18px 20px; }
+      .key-msg-text { font-size: 12.5px; }
+      .must-item { font-size: 12.5px; padding: 12px 14px; }
+      .brief-line { font-size: 16.5px; }
+      .brief-box { padding: 18px 20px; }
+      .hashtag { font-size: 12px; padding: 10px 12px; }
+      .type-grid { grid-template-columns: 1fr; }
+      .mask-grid { grid-template-columns: repeat(2, 1fr); }
+      .step-cols { grid-template-columns: 1fr; gap: 6px; }
+      .concept-body { padding: 2px 14px 16px; }
+      body { letter-spacing: -0.01em; }
+      .footer { padding: 28px 20px; font-size: 11px; }
+    }
+    @media (max-width: 360px) {
+      .section { padding: 28px 14px; }
+      .concept-summary, .fold-summary { padding-left: 12px; padding-right: 12px; }
+      .fold-body { padding: 14px 12px; }
+      .section-title { font-size: 17px; }
+      .info-box { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- BANNER -->
+<div class="banner-wrap">
+  <img src="image/banner.webp" alt="레이티드그린 배너" width="833" height="381">
+  <div class="banner-overlay">
+    <div class="header-eyebrow">Influencer Guideline · Online</div>
+    <div class="header-title">레이티드그린 리뷰형 가이드</div>
+    <div class="header-sub">Rated Green Scalp Mask Review</div>
+  </div>
+</div>
+
+
+<!-- ABOUT -->
+<div class="section">
+  <div class="section-label">About Brand</div>
+  <p class="about-lead">
+    <strong style="display:block;color:var(--text-dark);font-weight:700;font-size:16px;line-height:1.6;margin-bottom:8px;">자연에서 온 프리미엄 헤어케어, 레이티드그린</strong>
+    원료를 대하는 게 진심인, 자연에서 온 프리미엄 헤어케어 브랜드 레이티드그린입니다.
+  </p>
+  <div class="photo-duo">
+    <img src="image/pack-rosemary-tube.webp" alt="로즈마리 밸런싱 스칼프 팩" loading="lazy">
+    <img src="image/pack-tamanu-tube.webp" alt="타마누 수딩 스칼프 팩" loading="lazy">
+  </div>
+  <div class="about-grid">
+    <div class="about-item">
+      <div class="about-item-title">COLD BREW · COLD PRESS</div>
+      <div class="about-item-desc">원료는 콜드브루 · 콜드프레스 방식으로 자연스럽게 추출합니다.</div>
+    </div>
+    <div class="about-item">
+      <div class="about-item-title">VEGAN CERTIFIED</div>
+      <div class="about-item-desc">전 제품 비건 인증을 완료했습니다.</div>
+    </div>
+    <div class="about-item">
+      <div class="about-item-title">30+ COUNTRIES</div>
+      <div class="about-item-desc">전 세계 30여 개국에서 만날 수 있는 헤어케어 전문 한국 브랜드입니다.</div>
+    </div>
+  </div>
+</div>
+
+<!-- 캠페인 개요 -->
+<div class="section">
+  <div class="section-label">Campaign Info</div>
+  <div class="section-title">캠페인 개요</div>
+<div class="info-box">
+    <div class="info-box-title">Campaign Details</div>
+    <div class="info-row">
+      <div class="info-key">콘텐츠 유형</div>
+      <div class="info-val"><strong>리뷰형 (온라인)</strong></div>
+    </div>
+    <div class="info-row">
+      <div class="info-key">캠페인 제품</div>
+      <div class="info-val">레이티드그린 스칼프 마스크 4종<small>로즈마리 · 아보카도 · 타마누 · 히비스커스</small></div>
+    </div>
+    <div class="info-row">
+      <div class="info-key">컨셉</div>
+      <div class="info-val">‘사우나 꿀템’ 또는 <span class="nb">‘해외에서 유명한 두피 테라피 팩’</span> <strong>택 1</strong></div>
+    </div>
+    <div class="info-row">
+      <div class="info-key">행사 기간</div>
+      <div class="info-val">12월 7일(월) ~ 12월 31일(목)<small>무신사 뷰티 성수</small></div>
+    </div>
+  </div>
+
+
+  <div class="sub-head" style="margin-top:4px;">캠페인 제품</div>
+  <div class="prod-pick-note"><strong>스칼프 마스크 4종</strong>을 <strong>영상에 모두</strong> 담아주시고, 사용은 그중 <strong>본인 두피 타입에 맞는 제품</strong>으로 골라주세요.</div>
+  <div class="product-box">
+    <div class="mask-grid">
+      <div class="mask-item"><img class="mask-img" src="image/pouch-rosemary.png" alt="로즈마리 스칼프 팩 50ml" loading="lazy"><div class="mask-name">로즈마리</div><div class="mask-type">지성 · 기름진 두피</div></div>
+      <div class="mask-item"><img class="mask-img" src="image/pouch-avocado.png" alt="아보카도 스칼프 팩 50ml" loading="lazy"><div class="mask-name">아보카도</div><div class="mask-type">영양 부족 · 푸석한 두피</div></div>
+      <div class="mask-item"><img class="mask-img" src="image/pouch-tamanu.png" alt="타마누 스칼프 팩 50ml" loading="lazy"><div class="mask-name">타마누</div><div class="mask-type">민감 · 트러블 · 가려운 두피</div></div>
+      <div class="mask-item"><img class="mask-img" src="image/pouch-hibiscus.png" alt="히비스커스 스칼프 팩 50ml" loading="lazy"><div class="mask-name">히비스커스</div><div class="mask-type">건성 · 수분 부족 두피</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 제작 가이드 -->
+<div class="section">
+  <div class="section-label">Content Guide</div>
+  <div class="section-title">제작 가이드</div>
+  <div class="sub-head" style="margin-top:0;">✔ 영상 필수 가이드</div>
+  <div class="must-list">
+    <div class="must-item">
+      <div class="must-icon">🧴</div>
+      <div><strong>[두피 도포 장면 필수]</strong> 내용물을 <strong>두피에 직접 올려 바르는 모습</strong>을 꼭 포함해 주세요. 손바닥으로 펴서 바르는 게 아니라, <strong>풀어지지 않은 상태로 두피에 올려</strong> 문지르고 마사지하듯 펼쳐 덮어주세요. 영상에서 더 잘 보입니다!</div>
+    </div>
+    <div class="must-item">
+      <div class="must-icon">🎨</div>
+      <div><strong>[4종 노출 · 1종 사용]</strong> 영상에 <strong>4종을 모두</strong> 담아주시되, 사용은 그중 <strong>본인 두피 타입에 맞는 제품</strong>을 골라주세요.<br><span class="warn">※ 진한 검은 계열 모발이라면 로즈마리 제품 사용은 지양해 주세요. (영상에서 잘 보이지 않아요)</span></div>
+    </div>
+    <div class="must-item">
+      <div class="must-icon">🙂</div>
+      <div><strong>[얼굴 노출]</strong> 얼굴이 나오는 콘텐츠로 제작해 주세요.</div>
+    </div>
+    <div class="must-item">
+      <div class="must-icon">🏷️</div>
+      <div><strong>[행사 내용 표기]</strong> 행사 디테일은 <strong>영상 가장 마지막에만 살짝</strong> 넣거나 <strong>캡션에만</strong> 넣어주세요. <span class="warn">영상에 텍스트로 넣지 말아주세요!</span></div>
+    </div>
+    <div class="must-item">
+      <div class="must-icon">🚫</div>
+      <div><strong>[파우치 연출 주의]</strong> 제품을 개봉하고 <strong>양쪽을 눌러 안을 보여주지 말아주세요.</strong> 용량이 많은 편임에도 속이 비어 보입니다. 제형은 가급적 <strong>짜서 또는 퍼서</strong> 보여주세요.</div>
+    </div>
+  </div>
+
+  <div class="sub-head">▶ 상세 가이드 <span style="font-weight:500;color:var(--text-light);">— 항목을 탭하여 펼쳐보세요</span></div>
+  <div class="concept-list">
+<details class="concept online-c">
+      <summary class="concept-summary">
+        <span class="concept-num">1</span>
+        <span class="concept-name">콘텐츠 컨셉&nbsp;·&nbsp;<span class="nb">택 1</span></span>
+        <span class="concept-tag on">ONLINE</span>
+        <span class="concept-chevron">⌄</span>
+      </summary>
+      <div class="concept-body">
+        <div class="concept-intro">‘사우나 꿀템’ 혹은 ‘해외에서 유명한 셀프 두피스파 팩’ 중 <strong>하나를 골라</strong> 소개해 주세요.</div>
+
+        <div class="pick-grid">
+          <div class="pick-card">
+            <div class="pick-head"><span class="pick-letter">A</span><span class="pick-title">사우나 꿀템 · 사우나 필수 두피팩</span></div>
+            <div class="pick-desc">사우나·찜질방 갈 때 가져가기 편하고, <strong>셀프 두피테라피</strong>가 가능해서 사우나 꿀템으로 유명한 제품이에요. <strong>직접 찜질방에 가서 사용한 경험</strong>을 넣어주시거나, <strong>홈스파 하는 영상</strong>을 담아주세요. (홈스파 데이 같은 느낌도 좋습니다)</div>
+            <div class="concept-quotes">
+              <div class="concept-quotes-label">후킹 예시</div>
+              <div class="quote-chip">요새 유명한 사우나 꿀템</div>
+              <div class="quote-chip">저 요즘 사우나 갈 때 이거 한 장 챙겨요</div>
+              <div class="quote-chip">무신사 뷰티 성수에서 찾은 사우나 꿀템</div>
+              <div class="quote-chip">무신사 뷰티 성수에서 이거 꼭 사세요!</div>
+            </div>
+          </div>
+          <div class="pick-card">
+            <div class="pick-head"><span class="pick-letter">B</span><span class="pick-title">해외에서 유명한 두피 테라피 팩</span></div>
+            <div class="pick-desc">레이티드그린 인스타·틱톡에 <strong>인물태그로 걸려 있는 영상</strong> 중 두피 마스크를 사용하는 영상이 많습니다! 영상의 일부를 따서 <strong>오버레이로 조금 보여주고</strong>, <strong>직접 사용하는 영상</strong>으로 이어지게 해주세요. 별도 컨셉 없이 직접 사용하시는 것만 담아주시면 됩니다.</div>
+            <div class="concept-quotes">
+              <div class="concept-quotes-label">후킹 예시</div>
+              <div class="quote-chip">해외에서 유명한 두피 테라피 팩 써봤어요!</div>
+              <div class="quote-chip">요새 해외에서 쓰는 한국 두피팩!</div>
+              <div class="quote-chip">해외 인플루언서들이 많이 쓰는 두피 테라피팩</div>
+              <div class="quote-chip">무신사 뷰티 성수에 해외에서 유명한 두피팩 있는 거 아세요?</div>
+              <div class="quote-chip">무신사 뷰티 성수에서 이거 꼭 사야 돼요!</div>
+            </div>
+          </div>
+        </div>
+        <div class="ref-note" style="margin-top:12px;">• 후킹 예시는 예시일 뿐, <strong>본인의 실제 경험과 말투에 맞게</strong> 바꿔주세요.</div>
+      </div>
+    </details>
+
+    <details class="concept">
+      <summary class="concept-summary">
+        <span class="concept-num">2</span>
+        <span class="concept-name">제품 상세&nbsp;·&nbsp;<span class="nb">스칼프 마스크 4종</span></span>
+        <span class="concept-chevron">⌄</span>
+      </summary>
+      <div class="concept-body">
+        <div class="concept-intro">본인의 <strong>두피·모발 타입</strong>에 맞는 제품을 골라 사용해 주세요.</div>
+        <div style="margin-top:14px;">
+          <div class="step-card">
+            <div class="step-head"><span class="step-dot c-rosemary"></span><div><div class="step-prod">로즈마리</div></div></div>
+            <div class="step-cols">
+              <div class="step-col"><div class="step-col-label">두피 타입</div><div class="step-col-val">지성, 기름진 두피</div></div>
+              <div class="step-col"><div class="step-col-label">모발 타입</div><div class="step-col-val">가늘고 힘없는 모발</div></div>
+            </div>
+            <div class="step-lead">차콜과 로즈마리를 담아 답답해진 두피를 더 산뜻하고 균형감 있게 케어할 수 있습니다.</div>
+          </div>
+          <div class="step-card">
+            <div class="step-head"><span class="step-dot c-avocado"></span><div><div class="step-prod">아보카도</div></div></div>
+            <div class="step-cols">
+              <div class="step-col"><div class="step-col-label">두피 타입</div><div class="step-col-val">영양이 부족하고 푸석한 두피</div></div>
+              <div class="step-col"><div class="step-col-label">모발 타입</div><div class="step-col-val">극손상 · 손상 모발</div></div>
+            </div>
+            <div class="step-lead">뚱바 우유 향이 나서 향긋한 영양감을 줍니다. 염색 등의 시술 후 자극받고 손상된 두피·모발 케어에 좋습니다.</div>
+          </div>
+          <div class="step-card">
+            <div class="step-head"><span class="step-dot c-tamanu"></span><div><div class="step-prod">타마누</div></div></div>
+            <div class="step-cols">
+              <div class="step-col"><div class="step-col-label">두피 타입</div><div class="step-col-val">민감성, 잦은 트러블, 가려운 두피</div></div>
+              <div class="step-col"><div class="step-col-label">모발 타입</div><div class="step-col-val">기름진 모발</div></div>
+            </div>
+            <div class="step-lead">자극으로 예민해진 두피에 차분한 진정감을 선사하고, 가렵고 트러블이 자주 나는 두피에 편안함을 제공합니다.</div>
+          </div>
+          <div class="step-card">
+            <div class="step-head"><span class="step-dot c-hibiscus"></span><div><div class="step-prod">히비스커스</div></div></div>
+            <div class="step-cols">
+              <div class="step-col"><div class="step-col-label">두피 타입</div><div class="step-col-val">건성, 수분 부족 두피</div></div>
+              <div class="step-col"><div class="step-col-label">모발 타입</div><div class="step-col-val">푸석한 모발, 건조한 모발</div></div>
+            </div>
+            <div class="step-lead">건조함으로 쉽게 당기고 푸석해지는 두피와 모발에 수분감을 채워줍니다.</div>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <details class="concept">
+      <summary class="concept-summary">
+        <span class="concept-num">3</span>
+        <span class="concept-name">행사 내용&nbsp;·&nbsp;<span class="nb">12/7 ~ 12/31</span></span>
+        <span class="concept-chevron">⌄</span>
+      </summary>
+      <div class="concept-body">
+        <div class="concept-intro">무신사 뷰티 성수 레이티드그린 행사입니다. <strong>내용을 그대로 복붙하지는 말아주세요!</strong></div>
+        <div class="event-list">
+          <div class="event-item">
+            <span class="event-num">01</span>
+            <div><div class="event-title">레이티드그린 제품 한 개라도 구매 시 트라이얼 키트 1개 100% 증정</div><div class="event-desc">선착순, 한정수량</div></div>
+          </div>
+          <div class="event-item">
+            <span class="event-num">02</span>
+            <div><div class="event-title">레이티드그린 제품 3만원 이상 구매 시 리얼아르간 미니샴푸 1개 증정</div><div class="event-desc">선착순, 한정수량 · 기본 구매 사은품과 중복 적용!</div></div>
+          </div>
+          <div class="event-item">
+            <span class="event-num">03</span>
+            <div><div class="event-title">QR 두피&amp;모발 자가문진 후 자기 타입에 맞는 샘플 받기</div><div class="event-desc">행사 기간 중 금·토·일 오후 2시~6시 · 매대에 직원이 있을 때에만 참여 가능</div></div>
+          </div>
+          <div class="event-item">
+            <span class="event-num">04</span>
+            <div><div class="event-title">레이티드그린 제품 최대 30% 할인</div><div class="event-desc">무신사 뷰티 성수</div></div>
+          </div>
+        </div>
+        <div class="ref-note" style="margin-top:12px;">• 행사 기간 : <strong>12월 7일(월) ~ 12월 31일(목)</strong></div>
+      </div>
+    </details>
+  </div>
+
+  <div class="divider"></div>
+  <div class="fold-group">
+
+    <details class="fold">
+      <summary class="fold-summary">
+        <span class="fold-icon">#</span>
+        <span class="fold-title">계정 태그 · 해시태그</span>
+        <span class="fold-badge">필수</span>
+        <span class="fold-chevron">⌄</span>
+      </summary>
+      <div class="fold-body">
+        <div class="hashtag-label">계정 태그 <span class="required">필수</span></div>
+        <div class="hashtag-wrap">
+          <div class="hashtag acct">@rated_green</div>
+        </div>
+        <div class="hashtag-label">해시태그 <span class="required">필수</span></div>
+        <div class="hashtag-wrap">
+          <div class="hashtag">#레이티드그린</div>
+          <div class="hashtag">#두피팩</div>
+        </div>
+        <div class="ref-note">• 태그를 탭하면 복사됩니다. 그 외 협의된 개별 해시태그가 있는 경우 함께 추가해 주세요.</div>
+      </div>
+    </details>
+  </div>
+</div>
+<!-- 정산 -->
+<div class="section">
+  <div class="section-label">Settlement</div>
+  <div class="section-title">정산</div>
+  <div class="settlement-lead">캠페인 선정 완료 후 정산을 위한 서류 및 연락처를 누락 없이 제출해 주세요.<br>정산은 <strong>정산 자료 제출 후 2주</strong> 이내 지급됩니다.</div>
+
+  <div class="settle-tag-label">제출 서류</div>
+  <div class="settle-doc-text">— 성함, 연락처, 신분증 사본 (뒷자리 포함), 통장 사본</div>
+
+  <div class="settle-tag-label">수신 이메일</div>
+  <div class="settle-copy-box">
+    <span>hwangyksiriai@gmail.com</span>
+    <button type="button" class="settle-copy-btn" onclick="copyText('hwangyksiriai@gmail.com')">복사</button>
+  </div>
+
+  <div class="settle-tag-label">메일 제목</div>
+  <div class="settle-copy-box">
+    <span>레이티드그린 _이름_@인스타핸들</span>
+    <button type="button" class="settle-copy-btn" onclick="copyText('레이티드그린 _이름_@인스타핸들')">복사</button>
+  </div>
+
+  <div class="warning-box">
+    ! 정산 자료는 브랜드로부터 확인 안내를 받은 인플루언서에 한해서 제출해 주세요.<br>
+    ! 확정 안내를 받지 못한 경우 서류를 제출하지 마세요.
+  </div>
+</div>
+
+<div class="footer">
+  <strong>RATED GREEN (레이티드그린)</strong><br>
+  본 가이드라인은 선별된 크리에이터에게만 제공되는 자료입니다.<br>
+  문의사항이 있으시면 담당자에게 연락해 주세요.
+</div>
+
+<div class="copy-toast" id="copyToast"></div>
+
+<script>
+  function showToast(text) {
+    const toast = document.getElementById('copyToast');
+    toast.textContent = text;
+    toast.classList.add('show');
+    clearTimeout(toast._timer);
+    toast._timer = setTimeout(() => toast.classList.remove('show'), 1500);
+  }
+  function copyText(text) {
+    navigator.clipboard.writeText(text).then(() => showToast('"' + text + '" 복사됨'));
+  }
+  document.querySelectorAll('.hashtag').forEach(el => {
+    el.addEventListener('click', () => copyText(el.textContent.replace('⎘', '').trim()));
+  });
+</script>
+</body>
+</html>
