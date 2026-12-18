@@ -100,6 +100,7 @@
     .folder-count { font-size: 13px; color: var(--text-light); }
     .folder-chev { color: var(--text-light); transition: transform 0.2s; }
     .folder[open] .folder-chev { transform: rotate(180deg); }
+    .folder + .folder { margin-top: 12px; }
     .folder-body { border-top: 1px solid var(--border); background: var(--cream); padding: 14px; display: grid; gap: 10px; }
 
     .asset { background: #FFFFFF; border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
@@ -182,6 +183,13 @@
 
   // 폴더 · 에셋 목록 — 새 캠페인은 여기에 추가
   const FOLDERS = [
+    {
+      name: '1월 진행',
+      open: true,
+      assets: [
+        { chip: '온라인 리뷰형', online: true, note: '사우나꿀템 · 해외 유명 두피팩 택 1', name: '레이티드그린 온라인 리뷰형 가이드라인', path: 'online-review.html' }
+      ]
+    },
     {
       name: '12월 마감 · 무신사 뷰티 성수',
       open: false,
