@@ -111,6 +111,7 @@
     }
     .asset-chip.online { background: var(--online-pale); color: var(--online); border-color: var(--online); }
     .asset-note { font-size: 12.5px; color: var(--text-light); }
+    .asset-fee { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: #FFF4D6; color: #7A5A00; border: 1px solid #F0D080; }
     .asset-name { font-size: 15.5px; font-weight: 700; margin-bottom: 2px; }
     .asset-url { font-size: 12.5px; color: var(--text-mid); word-break: break-all; margin-bottom: 12px; }
     .asset-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -187,7 +188,9 @@
       name: '1월 진행',
       open: true,
       assets: [
-        { chip: '온라인 리뷰형', online: true, note: '사우나꿀템 · 해외 유명 두피팩 택 1', name: '레이티드그린 온라인 리뷰형 가이드라인', path: 'online-review.html' }
+        { chip: '온라인 리뷰형', online: true, fee: '5만원', note: '사우나꿀템 · 해외 유명 두피팩 택 1', name: '레이티드그린 온라인 리뷰형 가이드라인', path: 'online-review.html' },
+        { chip: '온라인 리뷰형', online: true, fee: '10만원', note: '사우나꿀템 · 해외 유명 두피팩 택 1', name: '레이티드그린 온라인 리뷰형 가이드라인', path: 'online-review-b.html' },
+        { chip: '온라인 리뷰형', online: true, fee: '20만원', note: '사우나꿀템 · 해외 유명 두피팩 택 1', name: '레이티드그린 온라인 리뷰형 가이드라인', path: 'online-review-c.html' }
       ]
     },
     {
@@ -219,6 +222,7 @@
             <div class="asset">
               <div class="asset-top">
                 <span class="asset-chip${a.online ? ' online' : ''}">${esc(a.chip)}</span>
+                ${a.fee ? `<span class="asset-fee">고료 ${esc(a.fee)}</span>` : ''}
                 ${a.note ? `<span class="asset-note">${esc(a.note)}</span>` : ''}
               </div>
               <div class="asset-name">${esc(a.name)}</div>
