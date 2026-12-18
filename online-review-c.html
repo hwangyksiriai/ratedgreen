@@ -573,6 +573,23 @@
       .info-box { padding: 16px; }
     }
 
+    /* REFERENCE VIDEOS */
+    .ref-video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .ref-video {
+      display: flex; align-items: center; gap: 10px;
+      padding: 14px; border: 1px solid var(--border); border-radius: 12px;
+      background: #FFFFFF; color: var(--text-dark); text-decoration: none;
+      font-size: 14px; font-weight: 700;
+    }
+    .ref-video:active { background: var(--brand-pale); }
+    .ref-video-num {
+      width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0;
+      background: var(--online-pale); color: var(--online);
+      display: flex; align-items: center; justify-content: center; font-size: 12.5px;
+    }
+    .ref-video-name { flex: 1; min-width: 0; }
+    .ref-video-go { color: var(--text-light); font-weight: 500; }
+
     /* APPLICATION (Lamantea style) */
     .app-form .line-opt { cursor: default; align-items: center; border-color: var(--brand); background: var(--brand-pale); }
     .app-form .line-opt img { width: 56px; height: 56px; border-radius: 8px; object-fit: contain; background: #FFFFFF; flex-shrink: 0; }
@@ -717,6 +734,14 @@
       <div class="must-icon">🚫</div>
       <div><strong>[파우치 연출 주의]</strong> 제품을 개봉하고 <strong>양쪽을 눌러 안을 보여주지 말아주세요.</strong> 용량이 많은 편임에도 속이 비어 보입니다. 제형은 가급적 <strong>짜서 또는 퍼서</strong> 보여주세요.</div>
     </div>
+  </div>
+
+  <div class="sub-head">▶ 레퍼런스 영상 <span style="font-weight:500;color:var(--text-light);">— 탭하면 인스타그램에서 열려요</span></div>
+  <div class="ref-video-grid">
+    <a class="ref-video" href="https://www.instagram.com/reel/Dg7abiyS5BY/" target="_blank" rel="noopener"><span class="ref-video-num">1</span><span class="ref-video-name">레퍼런스 1</span><span class="ref-video-go">↗</span></a>
+    <a class="ref-video" href="https://www.instagram.com/reel/Dg6-6s8xyWk/" target="_blank" rel="noopener"><span class="ref-video-num">2</span><span class="ref-video-name">레퍼런스 2</span><span class="ref-video-go">↗</span></a>
+    <a class="ref-video" href="https://www.instagram.com/reel/Dg9rTEHzShU/" target="_blank" rel="noopener"><span class="ref-video-num">3</span><span class="ref-video-name">레퍼런스 3</span><span class="ref-video-go">↗</span></a>
+    <a class="ref-video" href="https://www.instagram.com/reel/Dg9IG7ZhumM/" target="_blank" rel="noopener"><span class="ref-video-num">4</span><span class="ref-video-name">레퍼런스 4</span><span class="ref-video-go">↗</span></a>
   </div>
 
   <div class="sub-head">▶ 상세 가이드 <span style="font-weight:500;color:var(--text-light);">— 항목을 탭하여 펼쳐보세요</span></div>
