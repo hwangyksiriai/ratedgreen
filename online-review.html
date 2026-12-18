@@ -572,6 +572,38 @@
       .section-title { font-size: 17px; }
       .info-box { padding: 16px; }
     }
+
+    /* APPLICATION (Lamantea style) */
+    .app-form .line-opt { cursor: default; align-items: center; border-color: var(--brand); background: var(--brand-pale); }
+    .app-form .line-opt img { width: 56px; height: 56px; border-radius: 8px; object-fit: contain; background: #FFFFFF; flex-shrink: 0; }
+    .agree-list { margin: 20px 0; display: grid; gap: 12px; }
+    .agree-list .agree-row { margin: 0; }
+    .agree-row strong { color: var(--brand-text); }
+    .submit-btn { background: var(--brand-deep); font-family: inherit; }
+    .done-modal {
+      position: fixed; inset: 0; z-index: 10000;
+      display: none; align-items: center; justify-content: center;
+      padding: 24px 16px; background: rgba(31,42,34,0.55);
+    }
+    .done-modal.show { display: flex; }
+    .done-card {
+      width: 100%; max-width: 340px; background: var(--cream);
+      border-radius: 18px; padding: 32px 24px 22px; text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    }
+    .done-ico {
+      width: 52px; height: 52px; margin: 0 auto 16px; border-radius: 50%;
+      background: var(--brand); color: #FFFFFF;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .done-ico svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .done-title { font-size: 18px; font-weight: 700; color: var(--text-dark); margin-bottom: 8px; }
+    .done-msg { font-size: 14.5px; color: var(--text-mid); line-height: 1.7; margin-bottom: 22px; }
+    .done-btn {
+      width: 100%; padding: 15px; border: none; border-radius: 12px;
+      background: var(--brand-deep); color: #FFFFFF;
+      font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer;
+    }
   </style>
 </head>
 <body>
@@ -837,6 +869,113 @@
     </details>
   </div>
 </div>
+
+<!-- 캠페인 신청 -->
+<div class="section">
+  <div class="section-label">Application</div>
+  <div class="section-title">캠페인 신청</div>
+
+  <form id="applicationForm" class="app-form" onsubmit="return submitApplication(event)">
+    <div class="form-group">
+      <label class="form-label">제공 제품</label>
+      <input type="hidden" name="productLine" value="레이티드그린 스칼프 마스크 4종 (로즈마리·아보카도·타마누·히비스커스)">
+      <div class="line-opt">
+        <img src="image/pouch-rosemary.png" alt="">
+        <span>
+          <span class="line-opt-name">레이티드그린 스칼프 마스크 4종</span>
+          <span class="line-opt-items"><span class="nb">로즈마리 · 아보카도</span> · <span class="nb">타마누 · 히비스커스</span></span>
+        </span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="appName">이름<span class="req">*</span></label>
+      <input type="text" id="appName" name="name" class="form-input" placeholder="홍길동" autocomplete="name" required>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="appInstagram">인스타그램 링크<span class="req">*</span></label>
+      <input type="text" id="appInstagram" name="instagram" class="form-input" placeholder="@아이디 또는 프로필 링크" required>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="appPhone">휴대폰<span class="req">*</span></label>
+      <input type="tel" id="appPhone" name="phone" class="form-input" placeholder="010-0000-0000" inputmode="numeric" pattern="[0-9\-]*" autocomplete="tel" required>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="appEmail">이메일<span class="opt">(선택)</span></label>
+      <input type="email" id="appEmail" name="email" class="form-input" placeholder="name@email.com" autocomplete="email">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="appZip">우편번호<span class="req">*</span></label>
+      <div class="form-row-zip">
+        <input type="text" id="appZip" name="zipcode" class="form-input" placeholder="00000" inputmode="numeric" maxlength="5" readonly required>
+        <button type="button" class="zip-search-btn" onclick="searchAddress()">주소 검색</button>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="appRoadAddress">배송지 주소<span class="req">*</span></label>
+      <input type="text" id="appRoadAddress" name="roadAddress" class="form-input" placeholder="도로명 주소" readonly required>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="appDetailAddress">상세 주소<span class="req">*</span></label>
+      <input type="text" id="appDetailAddress" name="detailAddress" class="form-input" placeholder="동·호수 등" required>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="appNote">비고<span class="opt">(선택)</span></label>
+      <textarea id="appNote" name="note" class="form-textarea" placeholder="전달하실 내용이 있으면 자유롭게 적어주세요"></textarea>
+    </div>
+
+    <input type="hidden" id="appFullAddress" name="fullAddress">
+
+    <div class="warning-box">
+      ⚠️ <strong>배송지는 매 캠페인마다 새로 확인합니다.</strong><br>
+      오배송 방지를 위해 입력값을 다시 한번 체크해 주세요.
+    </div>
+
+    <div class="note-box" style="margin-top:16px;">
+      <div class="note-box-title">📌 정산 안내</div>
+      <ul>
+        <li>정산 자료 제출 후 <strong>2주</strong> 이내 지급됩니다.</li>
+      </ul>
+    </div>
+
+    <div class="note-box">
+      <div class="note-box-title">📌 콘텐츠 활용 안내</div>
+      <ul>
+        <li>업로드 시 파트너십 코드를 제공하고, 공동작업자를 설정해 주세요.</li>
+        <li>업로드한 콘텐츠는 3개월간 유지해 주세요.</li>
+      </ul>
+    </div>
+
+    <div class="agree-list">
+      <label class="agree-row">
+        <input type="checkbox" name="agreeGuide" required>
+        <span><strong>[필수]</strong> 안내된 가이드라인 및 진행 조건을 확인했으며 이에 동의합니다.</span>
+      </label>
+      <label class="agree-row">
+        <input type="checkbox" name="agreeReuse" required>
+        <span><strong>[필수]</strong> 파트너십 코드 제공 및 공동작업자 설정, 콘텐츠 2차 활용에 동의합니다.</span>
+      </label>
+      <label class="agree-row">
+        <input type="checkbox" name="agreeSchedule" required>
+        <span><strong>[필수]</strong> 안내된 업로드 일정을 준수합니다.</span>
+      </label>
+      <label class="agree-row">
+        <input type="checkbox" name="agreeCancel" required>
+        <span><strong>[필수]</strong> 캠페인 선정 후 개인 변심 및 일방적인 취소는 불가하며, 취소 시 <strong>제공된 제품 비용이 발생할 수 있음</strong>에 동의합니다.</span>
+      </label>
+    </div>
+
+    <button type="submit" class="submit-btn">레이티드그린 캠페인 지원서 제출하기</button>
+  </form>
+</div>
+
 <!-- 정산 -->
 <div class="section">
   <div class="section-label">Settlement</div>
@@ -872,6 +1011,16 @@
 
 <div class="copy-toast" id="copyToast"></div>
 
+<div class="done-modal" id="doneModal" role="dialog" aria-modal="true" aria-labelledby="doneTitle">
+  <div class="done-card">
+    <div class="done-ico"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div>
+    <div class="done-title" id="doneTitle">제출이 완료되었습니다</div>
+    <div class="done-msg">브랜드 컨펌 후<br>개별적으로 안내드리겠습니다.</div>
+    <button type="button" class="done-btn" onclick="closeDone()">확인</button>
+  </div>
+</div>
+
+<script src="https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
 <script>
   function showToast(text) {
     const toast = document.getElementById('copyToast');
@@ -885,6 +1034,111 @@
   }
   document.querySelectorAll('.hashtag').forEach(el => {
     el.addEventListener('click', () => copyText(el.textContent.replace('⎘', '').trim()));
+  });
+
+  // 주소 검색 (다음 우편번호 서비스)
+  function searchAddress() {
+    if (typeof daum === 'undefined' || !daum.Postcode) {
+      showToast('주소 검색을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.');
+      return;
+    }
+    new daum.Postcode({
+      oncomplete: function(data) {
+        document.getElementById('appZip').value = data.zonecode;
+        document.getElementById('appRoadAddress').value = data.roadAddress || data.address;
+        updateFullAddress();
+        document.getElementById('appDetailAddress').focus();
+      }
+    }).open();
+  }
+
+  // 배송지 주소 + 상세 주소 → hidden 필드 하나로 합침
+  function updateFullAddress() {
+    const road = document.getElementById('appRoadAddress').value.trim();
+    const detail = document.getElementById('appDetailAddress').value.trim();
+    document.getElementById('appFullAddress').value = [road, detail].filter(Boolean).join(' ');
+  }
+  document.getElementById('appDetailAddress').addEventListener('input', updateFullAddress);
+
+  // 인스타그램 입력값을 https://instagram.com/handle 형태로 정규화
+  function normalizeInstagramLink(value) {
+    let v = (value || '').trim();
+    if (!v) return '';
+    if (/^https?:\/\//i.test(v)) return v;
+    v = v.replace(/^@/, '').replace(/^(www\.)?instagram\.com\//i, '').replace(/^\/+/, '').replace(/\/+$/, '');
+    return 'https://instagram.com/' + v;
+  }
+  const appInstagramEl = document.getElementById('appInstagram');
+  appInstagramEl.addEventListener('blur', () => {
+    if (appInstagramEl.value.trim()) appInstagramEl.value = normalizeInstagramLink(appInstagramEl.value);
+  });
+
+  // ─────────────────────────────────────────────
+  // 구글시트 연동 설정
+  // Apps Script 웹 앱 배포 후 발급되는 URL을 아래에 붙여넣으면 바로 연동됩니다.
+  // (미설정 상태에서는 제출 시 안내 토스트만 뜨고 데이터는 콘솔에만 출력됩니다)
+  // ─────────────────────────────────────────────
+  const GAS_WEB_APP_URL = 'YOUR_WEB_APP_URL';
+  const APP_CAMPAIGN = '레이티드그린 1월 온라인 리뷰형';
+  const SUBMIT_LABEL = '레이티드그린 캠페인 지원서 제출하기';
+
+  // 우편번호·휴대폰은 앞자리 0 보존을 위해 항상 문자열로 전달
+  function submitApplication(e) {
+    e.preventDefault();
+    updateFullAddress();
+
+    const form = document.getElementById('applicationForm');
+    const data = {
+      campaign: APP_CAMPAIGN,
+      productLine: form.productLine.value.trim(),
+      name: form.name.value.trim(),
+      instagram: normalizeInstagramLink(form.instagram.value),
+      phone: String(form.phone.value.trim()),
+      email: form.email.value.trim(),
+      zipcode: String(form.zipcode.value.trim()),
+      address: form.fullAddress.value,
+      note: form.note.value.trim(),
+      submittedAt: new Date().toISOString()
+    };
+
+    if (!GAS_WEB_APP_URL || GAS_WEB_APP_URL.indexOf('YOUR_WEB_APP_URL') !== -1) {
+      console.log('캠페인 신청 데이터', data);
+      showToast('구글시트 연동 URL이 설정되지 않았습니다');
+      return false;
+    }
+
+    const submitBtn = form.querySelector('.submit-btn');
+    submitBtn.disabled = true;
+    submitBtn.textContent = '제출 중...';
+
+    fetch(GAS_WEB_APP_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(data)
+    }).then(() => {
+      showDone();
+      form.reset();
+      document.getElementById('appFullAddress').value = '';
+    }).catch(() => {
+      showToast('제출 중 오류가 발생했습니다. 다시 시도해 주세요.');
+    }).finally(() => {
+      submitBtn.disabled = false;
+      submitBtn.textContent = SUBMIT_LABEL;
+    });
+
+    return false;
+  }
+  function showDone() {
+    const m = document.getElementById('doneModal');
+    m.classList.add('show');
+    m.querySelector('.done-btn').focus();
+  }
+  function closeDone() {
+    document.getElementById('doneModal').classList.remove('show');
+  }
+  document.getElementById('doneModal').addEventListener('click', (e) => {
+    if (e.target.id === 'doneModal') closeDone();
   });
 </script>
 </body>
