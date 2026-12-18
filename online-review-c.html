@@ -573,6 +573,25 @@
       .info-box { padding: 16px; }
     }
 
+    /* REGION (홍대 · 성수 · 동대문) */
+    .region-list { display: grid; gap: 10px; margin-top: 14px; }
+    .region { border: 1px solid var(--border); border-radius: 12px; background: #FFFFFF; overflow: hidden; }
+    .region[open] { border-color: var(--online); }
+    .region-summary {
+      list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px;
+      padding: 14px 16px; font-size: 14.5px; font-weight: 700; color: var(--text-dark);
+    }
+    .region-summary::-webkit-details-marker { display: none; }
+    .region-num { color: var(--online); }
+    .region-name { flex: 1; }
+    .region-chevron { color: var(--text-light); transition: transform 0.2s; }
+    .region[open] .region-chevron { transform: rotate(180deg); }
+    .region-body { padding: 4px 14px 16px; border-top: 1px solid var(--border); }
+    .region-intro { font-size: 13px; color: var(--text-mid); line-height: 1.7; margin: 12px 0; }
+    .region-intro strong { color: var(--text-dark); }
+    .region-key { font-size: 12.5px; color: #B4532F; line-height: 1.7; margin: 12px 0 14px; }
+    .region-key strong { color: #8E3E1F; }
+
     /* BRAND LINK */
     .brand-link {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
@@ -778,36 +797,147 @@
         <span class="concept-chevron">⌄</span>
       </summary>
       <div class="concept-body">
-        <div class="concept-intro">한국에 방문하는 외국인들에게 추천하는 <strong>K-Beauty 필수 구매템</strong>으로, ‘한국의 사우나 꿀템’ 혹은 ‘요새 한국에서 인기인 두피 테라피팩’ 중 <strong>하나를 메인 콘셉트</strong>로 소개해 주세요. 컨셉 1과 2를 섞어도 좋지만, <strong>둘 중 하나는 꼭 메인</strong>으로 해주세요.</div>
-        <div class="ref-note" style="margin-top:10px;">• 콘텐츠 안에 담아야 할 지역(<strong>홍대 · 성수 · 동대문</strong>)은 선정 후 개별 안내드립니다. 지역만 다르고 나머지 구성은 모두 동일합니다.</div>
+        <div class="concept-intro">외국인들에게 추천하는 <strong>K-Beauty 필수 구매템</strong>으로, 아래 두 컨셉 중 <strong>하나를 메인 콘셉트</strong>로 소개해 주세요. 컨셉 1과 2를 섞어도 좋지만, <strong>둘 중 하나는 꼭 메인</strong>으로 해주세요.</div>
+        <div class="ref-note" style="margin-top:10px;">☆ <strong>지역의 구분만 있고</strong>, 그 외의 내용 구성은 모든 지역이 동일합니다. 콘텐츠에 담을 지역은 선정 후 개별 안내드리니, <strong>안내받은 지역을 펼쳐</strong> 확인해 주세요.</div>
 
-        <div class="pick-grid">
-          <div class="pick-card">
-            <div class="pick-head"><span class="pick-letter">1</span><span class="pick-title">사우나 꿀템 · 사우나 필수 두피팩</span></div>
-            <div class="pick-desc">사우나·찜질방 갈 때 가져가기 편하고, <strong>셀프 두피테라피</strong>가 가능해서 사우나 꿀템으로 유명한 제품이에요. <strong>직접 찜질방에 가서 사용한 경험</strong>을 넣어주시거나, <strong>홈스파 하는 영상</strong>을 담아주세요. (홈스파 데이 같은 느낌도 좋습니다)</div>
-            <div class="concept-quotes">
-              <div class="concept-quotes-label">후킹 예시</div>
-              <div class="quote-chip">한국인들은 요즘 사우나 갈 때, 이걸 챙겨간대요!</div>
-              <div class="quote-chip">내가 발견한 사우나 꿀템</div>
-              <div class="quote-chip">한국 여행 중 약국에서 꼭 사 가야 할 헤어케어 제품!</div>
-              <div class="quote-chip">한국에서 돌아가기 전에 꼭 챙겨야 할 뷰티템!</div>
+        <div class="region-list">
+
+          <!-- ① 홍대 -->
+          <details class="region">
+            <summary class="region-summary"><span class="region-num">①</span><span class="region-name">홍대</span><span class="region-chevron">⌄</span></summary>
+            <div class="region-body">
+              <div class="region-intro">홍대에 방문하는 외국인들에게 추천하는 K-Beauty 필수 구매템으로, ‘한국의 사우나 꿀템’ 혹은 ‘요새 한국에서 인기인 두피 테라피팩’ 중 하나를 메인 콘셉트로 하여 소개해 주세요.</div>
+              <div class="pick-grid">
+                <div class="pick-card">
+                  <div class="pick-head"><span class="pick-letter">1</span><span class="pick-title">사우나 꿀템 · 사우나 필수 두피팩</span></div>
+                  <div class="pick-desc">사우나·찜질방 갈 때 가져가기 편하고, <strong>셀프 두피테라피</strong>가 가능해서 사우나 꿀템으로 유명한 제품이에요. <strong>직접 찜질방에 가서 사용한 경험</strong>을 넣어주시거나, <strong>홈스파 하는 영상</strong>을 담아주세요. (홈스파 데이 같은 느낌도 좋습니다)</div>
+                  <div class="concept-quotes">
+                    <div class="concept-quotes-label">후킹 예시</div>
+                    <div class="quote-chip">홍대 K-Beauty 쇼핑 리스트에 꼭 추가해야 할 두피팩</div>
+                    <div class="quote-chip">홍대에서 꼭 사야 하는 K-Beauty 아이템!</div>
+                    <div class="quote-chip">홍대 쇼핑할 때 이거 꼭 챙기세요!</div>
+                    <div class="quote-chip">외국인이라면 놓치지 말아야 할 홍대 K-Beauty 쇼핑템</div>
+                    <div class="quote-chip">한국 사우나 갈 때 챙기기 좋은 아이템을 홍대에서 발견했어요!</div>
+                    <div class="quote-chip">홍대에 갔는데, 이걸 안 사고 왔다고?</div>
+                    <div class="quote-chip">한국인들은 요즘 사우나 갈 때, 이걸 챙겨간대요!</div>
+                    <div class="quote-chip">내가 발견한 사우나 꿀템</div>
+                  </div>
+                  <div class="concept-quotes">
+                    <div class="concept-quotes-label">영문 후킹 예시</div>
+                    <div class="quote-chip">Don't leave Hongdae without checking this out!</div>
+                    <div class="quote-chip">A K-beauty must-have you need to try in Hongdae!</div>
+                    <div class="quote-chip">I found my new K-sauna must-have in Hongdae!</div>
+                  </div>
+                </div>
+                <div class="pick-card">
+                  <div class="pick-head"><span class="pick-letter">2</span><span class="pick-title">요새 한국에서 인기인 두피 테라피팩</span></div>
+                  <div class="pick-desc">레이티드그린 인스타·틱톡에 <strong>인물태그로 걸려 있는 영상</strong> 중 두피 마스크를 사용하는 영상이 많습니다! 영상의 일부를 따서 <strong>오버레이로 조금 보여주고</strong>, <strong>직접 사용하는 영상</strong>으로 이어지게 해주세요. 별도 컨셉 없이 직접 사용하시는 것만 담아주시면 됩니다.</div>
+                </div>
+              </div>
+              <div class="region-key">* 영상 초반에는 <strong>‘홍대’와 ‘레디영’</strong>이라는 지역 및 판매숍 키워드를 <strong>반드시 언급</strong>해 주시고, 이후 자연스럽게 제품 소개 및 실제 사용 후기로 이어지도록 구성해 주세요.</div>
+              <div class="hashtag-label">해시태그 <span class="required">필수</span></div>
+              <div class="hashtag-wrap">
+                <div class="hashtag">#koreatrip</div>
+                <div class="hashtag">#readyyoung</div>
+                <div class="hashtag">#ratedgreen</div>
+                <div class="hashtag">#hongdae</div>
+                <div class="hashtag">#hongdaehair</div>
+              </div>
             </div>
-            <div class="concept-quotes">
-              <div class="concept-quotes-label">영문 후킹 예시</div>
-              <div class="quote-chip">Don't leave Korea without grabbing this K-beauty essential!</div>
-              <div class="quote-chip">A must-buy beauty product from your trip to Korea!</div>
-              <div class="quote-chip">A Korean haircare essential you need to bring home from Korea!</div>
-              <div class="quote-chip">Korean pharmacy finds for your next spa day!</div>
-              <div class="quote-chip">A must-try Korean scalp spa treatment I discovered at a pharmacy!</div>
+          </details>
+
+          <!-- ② 성수 -->
+          <details class="region">
+            <summary class="region-summary"><span class="region-num">②</span><span class="region-name">성수</span><span class="region-chevron">⌄</span></summary>
+            <div class="region-body">
+              <div class="region-intro">성수에 방문하는 외국인들에게 추천하는 K-Beauty 필수 구매템으로, ‘한국의 사우나 꿀템’ 혹은 ‘요새 한국에서 인기인 두피 테라피팩’ 중 하나를 메인 콘셉트로 하여 소개해 주세요. <strong>성수의 팝업스토어, 카페, 쇼핑 등과 연계</strong>하여 레디영 약국에서 만나볼 수 있는 한국 헤어케어 제품으로 자연스럽게 소개해 주세요.</div>
+              <div class="pick-grid">
+                <div class="pick-card">
+                  <div class="pick-head"><span class="pick-letter">1</span><span class="pick-title">사우나 꿀템 · 사우나 필수 두피팩</span></div>
+                  <div class="pick-desc">사우나·찜질방 갈 때 가져가기 편하고, <strong>셀프 두피테라피</strong>가 가능해서 사우나 꿀템으로 유명한 제품이에요. <strong>직접 찜질방에 가서 사용한 경험</strong>을 넣어주시거나, <strong>홈스파 하는 영상</strong>을 담아주세요. (홈스파 데이 같은 느낌도 좋습니다)</div>
+                  <div class="concept-quotes">
+                    <div class="concept-quotes-label">후킹 예시</div>
+                    <div class="quote-chip">성수 팝업 투어 갔다가 약국에서 발견한 한국 사우나 꿀템!</div>
+                    <div class="quote-chip">성수 약국에서도 한국식 두피 스파 팩을 살 수 있다고요?</div>
+                    <div class="quote-chip">성수에 왔다면 약국에서 이 사우나 꿀템 꼭 챙기세요!</div>
+                    <div class="quote-chip">성수 레디영에서 발견한 나만의 홈스파 필수템!</div>
+                    <div class="quote-chip">한국 여행 중 약국에서 꼭 사 가야 할 헤어케어 제품!</div>
+                    <div class="quote-chip">한국인들은 요즘 사우나 갈 때, 이걸 챙겨간대요!</div>
+                    <div class="quote-chip">내가 발견한 사우나 꿀템</div>
+                  </div>
+                  <div class="concept-quotes">
+                    <div class="concept-quotes-label">영문 후킹 예시</div>
+                    <div class="quote-chip">Found my new Korean sauna essential at a pharmacy in Seongsu!</div>
+                    <div class="quote-chip">A Korean haircare must-have from a pharmacy in Seongsu!</div>
+                    <div class="quote-chip">Korean pharmacy finds for your next spa day!</div>
+                    <div class="quote-chip">A must-try Korean scalp spa treatment I discovered at a pharmacy!</div>
+                    <div class="quote-chip">A Korean haircare essential you need to bring home from Korea!</div>
+                  </div>
+                </div>
+                <div class="pick-card">
+                  <div class="pick-head"><span class="pick-letter">2</span><span class="pick-title">요새 한국에서 인기인 두피 테라피팩</span></div>
+                  <div class="pick-desc">레이티드그린 인스타·틱톡에 <strong>인물태그로 걸려 있는 영상</strong> 중 두피 마스크를 사용하는 영상이 많습니다! 영상의 일부를 따서 <strong>오버레이로 조금 보여주고</strong>, <strong>직접 사용하는 영상</strong>으로 이어지게 해주세요. 별도 컨셉 없이 직접 사용하시는 것만 담아주시면 됩니다.</div>
+                </div>
+              </div>
+              <div class="region-key">* 영상 초반에는 <strong>‘성수’와 ‘레디영’</strong>이라는 지역 및 판매숍 키워드를 <strong>반드시 언급</strong>해 주시고, 레디영 약국 및 제품 소개에서 실제 사용 후기로 자연스럽게 이어지도록 구성해 주세요.</div>
+              <div class="hashtag-label">해시태그 <span class="required">필수</span></div>
+              <div class="hashtag-wrap">
+                <div class="hashtag">#koreatrip</div>
+                <div class="hashtag">#readyyoung</div>
+                <div class="hashtag">#ratedgreen</div>
+                <div class="hashtag">#seongsu</div>
+                <div class="hashtag">#seoultravle</div>
+              </div>
             </div>
-          </div>
-          <div class="pick-card">
-            <div class="pick-head"><span class="pick-letter">2</span><span class="pick-title">요새 한국에서 인기인 두피 테라피팩</span></div>
-            <div class="pick-desc">레이티드그린 인스타·틱톡에 <strong>인물태그로 걸려 있는 영상</strong> 중 두피 마스크를 사용하는 영상이 많습니다! 영상의 일부를 따서 <strong>오버레이로 조금 보여주고</strong>, <strong>직접 사용하는 영상</strong>으로 이어지게 해주세요. 별도 컨셉 없이 직접 사용하시는 것만 담아주시면 됩니다.</div>
-          </div>
+          </details>
+
+          <!-- ③ 동대문 -->
+          <details class="region">
+            <summary class="region-summary"><span class="region-num">③</span><span class="region-name">동대문</span><span class="region-chevron">⌄</span></summary>
+            <div class="region-body">
+              <div class="region-intro">동대문에 방문하는 외국인 관광객들에게 추천하는 K-Beauty 필수 구매템으로, ‘한국 여행 시 꼭 사 가야 할 사우나 꿀템’ 혹은 ‘요새 한국에서 인기인 두피 테라피팩’ 중 하나를 메인 콘셉트로 하여 소개해 주세요.</div>
+              <div class="pick-grid">
+                <div class="pick-card">
+                  <div class="pick-head"><span class="pick-letter">1</span><span class="pick-title">사우나 꿀템 · 한국 여행 필수 구매템</span></div>
+                  <div class="pick-desc">사우나·찜질방에 갈 때 가져가기 편하고, 집에서도 간편하게 <strong>셀프 두피테라피</strong>를 즐길 수 있는 제품이에요. <strong>동대문 DDP 주변</strong>에서 만나볼 수 있는 K-Beauty 아이템이자, <strong>한국 여행을 마치고 본국으로 돌아갈 때 챙겨가기 좋은 제품</strong>으로 소개해 주세요. 직접 사용하는 영상으로 이어지게 해주시면 됩니다! 별도 컨셉 없이 직접 사용하시는 것만 담아주시면 됩니다.</div>
+                  <div class="concept-quotes">
+                    <div class="concept-quotes-label">후킹 예시</div>
+                    <div class="quote-chip">동대문 DDP까지 왔는데 여기를 안 간다고요?</div>
+                    <div class="quote-chip">DDP 주변에서 꼭 방문해야 할 K-Beauty 쇼핑 스팟!</div>
+                    <div class="quote-chip">DDP 갔다가 사 온 한국의 사우나 꿀템!</div>
+                    <div class="quote-chip">동대문에서 발견한 한국 사우나 필수템!</div>
+                    <div class="quote-chip">한국 여행 중 동대문에 간다면 이건 꼭 사 가세요!</div>
+                    <div class="quote-chip">한국에서 돌아가기 전에 꼭 챙겨야 할 뷰티템!</div>
+                    <div class="quote-chip">내가 발견한 사우나 꿀템</div>
+                  </div>
+                  <div class="concept-quotes">
+                    <div class="concept-quotes-label">영문 후킹 예시</div>
+                    <div class="quote-chip">Visiting DDP? Don't miss this K-beauty spot!</div>
+                    <div class="quote-chip">A Korean sauna must-have I picked up near DDP!</div>
+                    <div class="quote-chip">A K-beauty shopping spot you can't miss in Dongdaemun!</div>
+                    <div class="quote-chip">Don't leave Korea without grabbing this K-beauty essential!</div>
+                    <div class="quote-chip">A must-buy beauty product from your trip to Korea!</div>
+                  </div>
+                </div>
+                <div class="pick-card">
+                  <div class="pick-head"><span class="pick-letter">2</span><span class="pick-title">요새 한국에서 인기인 두피 테라피팩</span></div>
+                  <div class="pick-desc">레이티드그린 인스타·틱톡에 <strong>인물태그로 걸려 있는 영상</strong> 중 두피 마스크를 사용하는 영상이 많습니다! 영상의 일부를 따서 <strong>오버레이로 조금 보여주고</strong>, <strong>직접 사용하는 영상</strong>으로 이어지게 해주세요. 별도 컨셉 없이 직접 사용하시는 것만 담아주시면 됩니다.</div>
+                </div>
+              </div>
+              <div class="region-key">* 영상 초반에는 <strong>‘동대문(or DDP 근처)’과 ‘레디영’</strong>이라는 지역 및 판매숍 키워드를 <strong>반드시 언급</strong>해 주시고, 이후 자연스럽게 제품 소개 및 실제 사용 후기로 이어지도록 구성해 주세요.</div>
+              <div class="hashtag-label">해시태그 <span class="required">필수</span></div>
+              <div class="hashtag-wrap">
+                <div class="hashtag">#koreatrip</div>
+                <div class="hashtag">#readyyoung</div>
+                <div class="hashtag">#ratedgreen</div>
+                <div class="hashtag">#dongdeamun</div>
+                <div class="hashtag">#ddp</div>
+              </div>
+            </div>
+          </details>
         </div>
-        <div class="ref-note" style="margin-top:12px;">• 영상 초반에는 <strong>‘지역’과 ‘레디영’</strong>이라는 지역 및 판매샵 키워드를 <strong>반드시 언급</strong>해 주시고, 이후 레디영 약국 및 제품 소개, 실제 사용 후기로 자연스럽게 이어지도록 구성해 주세요.</div>
-        <div class="ref-note">• 후킹 예시는 예시일 뿐, <strong>본인의 실제 경험과 말투에 맞게</strong> 바꿔주세요.</div>
+
+        <div class="ref-note" style="margin-top:12px;">• 후킹 예시는 예시일 뿐, <strong>본인의 실제 경험과 말투에 맞게</strong> 바꿔주세요.</div>
       </div>
     </details>
 
@@ -883,7 +1013,7 @@
           <div class="hashtag">#readyyoung</div>
           <div class="hashtag">#ratedgreen</div>
         </div>
-        <div class="ref-note">• 태그를 탭하면 복사됩니다. 지역 해시태그(홍대 · 성수 · 동대문)는 선정 후 개별 안내드립니다.</div>
+        <div class="ref-note">• 태그를 탭하면 복사됩니다. 지역 해시태그는 상세 가이드의 <strong>지역별 해시태그</strong>를 함께 넣어주세요.</div>
       </div>
     </details>
   </div>
